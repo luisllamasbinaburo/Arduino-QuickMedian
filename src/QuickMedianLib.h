@@ -10,11 +10,7 @@ Unless required by applicable law or agreed to in writing, software distributed 
 #ifndef _QuickMedianLib_h
 #define _QuickMedianLib_h
 
-#if defined(ARDUINO) && ARDUINO >= 100
-#include "Arduino.h"
-#else
-	#include "WProgram.h"
-#endif
+// Standard C++ implementation; no Arduino runtime is required.
 
 template <typename T>
 class QuickMedian
@@ -29,6 +25,7 @@ private:
 template <typename T>
 T QuickMedian<T>::GetMedian(T* data, int dataLength)
 {
+	if (!data || dataLength <= 0) return T();
 	int medianIndex = dataLength & 1 ? dataLength / 2 : (dataLength / 2) - 1;
 	return kthSmallest(data, dataLength, medianIndex);
 }
@@ -66,4 +63,3 @@ T QuickMedian<T>::kthSmallest(T* data, int dataLength, int kth)
 }
 
 #endif
-
