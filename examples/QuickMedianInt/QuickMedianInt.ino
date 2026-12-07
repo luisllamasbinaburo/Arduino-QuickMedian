@@ -16,8 +16,8 @@ void setup()
 {
 	Serial.begin(115200);
 
-	Serial.println("Mediana de 100 integers");
-	long timeCount = micros();
+	Serial.println("Lower median of 100 samples");
+	unsigned long timeCount = micros();
 	int med = QuickMedian<int>::GetMedian(values100, values100Length);
 	timeCount = micros() - timeCount;
   Serial.print(med);
